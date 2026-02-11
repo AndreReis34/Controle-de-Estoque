@@ -1,0 +1,5 @@
+.env
+aaa.txt
+.idea/
+.venv/
+__pycache__/
