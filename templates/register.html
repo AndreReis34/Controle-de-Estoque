@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cadastro</title>
+  <style>
+    :root{
+      --bg1:#0b1020; --bg2:#0a1a2b;
+      --card: rgba(255,255,255,.07);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --line: rgba(255,255,255,.16);
+      --accent:#7c5cff;
+      --accent2:#2ee59d;
+      --danger:#ff5c7a;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      min-height:100vh;
+      background:
+        radial-gradient(1200px 800px at 10% 10%, rgba(124,92,255,.35), transparent 60%),
+        radial-gradient(900px 600px at 90% 20%, rgba(46,229,157,.22), transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+    .wrap{width:100%; max-width:520px;}
+    .card{
+      padding:26px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.06));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .top{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+      margin-bottom:14px;
+    }
+    h1{margin:0; font-size:22px}
+    .back{
+      color: rgba(255,255,255,.82);
+      font-size:14px;
+      text-decoration:none;
+      border-bottom:1px dashed rgba(255,255,255,.35);
+      margin-top:4px;
+      white-space:nowrap;
+    }
+    .back:hover{color:#fff}
+    .sub{margin:0 0 18px; color:var(--muted); font-size:14px; line-height:1.5}
+    .grid{display:grid; gap:12px}
+    .field{display:grid; gap:8px}
+    label{font-size:13px; color:var(--muted)}
+    input{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.20);
+      color: var(--text);
+      outline:none;
+      transition:.15s ease;
+    }
+    input:focus{
+      border-color: rgba(124,92,255,.55);
+      box-shadow: 0 0 0 4px rgba(124,92,255,.18);
+    }
+    .btn{
+      cursor:pointer;
+      border:none;
+      color:#0b1020;
+      padding:12px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent2), #7cffd5);
+      box-shadow: 0 14px 35px rgba(46,229,157,.20);
+      transition: transform .12s ease, filter .12s ease;
+      width:100%;
+      margin-top:6px;
+    }
+    .btn:hover{transform: translateY(-1px); filter:brightness(1.03)}
+    .flash{
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,92,122,.12);
+      border: 1px solid rgba(255,92,122,.35);
+      color: rgba(255,255,255,.90);
+      font-size: 14px;
+    }
+    .hint{margin-top:12px; color:var(--muted); font-size:12.5px; line-height:1.5}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card">
+      <div class="top">
+        <div>
+          <h1>Criar conta</h1>
+          <p class="sub">Preencha seus dados para cadastrar.</p>
+        </div>
+        <a class="back" href="{{ url_for('auth.login') }}">Voltar</a>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="post" action="{{ url_for('auth.register') }}">
+        <div class="grid">
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="senha">Senha</label>
+            <input id="senha" name="senha" type="password" placeholder="Crie uma senha" autocomplete="new-password" required />
+          </div>
+
+          <button class="btn" type="submit">Cadastrar</button>
+        </div>
+
+        <div class="hint">
+          Dica: no backend, guarde a senha com hash (ex.: <code>werkzeug.security</code>).
+        </div>
+      </form>
+    </section>
+  </div>
+</body>
+</html>

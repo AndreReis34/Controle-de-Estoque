@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login</title>
+  <style>
+    :root{
+      --bg1:#0b1020; --bg2:#0a1a2b;
+      --card: rgba(255,255,255,.07);
+      --card2: rgba(255,255,255,.10);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --line: rgba(255,255,255,.16);
+      --accent:#7c5cff;
+      --accent2:#2ee59d;
+      --danger:#ff5c7a;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      min-height:100vh;
+      background:
+        radial-gradient(1200px 800px at 10% 10%, rgba(124,92,255,.35), transparent 60%),
+        radial-gradient(900px 600px at 90% 20%, rgba(46,229,157,.22), transparent 55%),
+        radial-gradient(900px 700px at 50% 100%, rgba(255,92,122,.12), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+    .shell{width:100%; max-width:980px; display:grid; grid-template-columns: 1.2fr 1fr; gap:18px;}
+    @media (max-width: 860px){ .shell{grid-template-columns:1fr; max-width:520px;} }
+    .hero{
+      padding:30px 28px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(600px 240px at 20% 10%, rgba(124,92,255,.40), transparent 60%),
+        radial-gradient(460px 220px at 80% 20%, rgba(46,229,157,.25), transparent 60%);
+      opacity:.8;
+      pointer-events:none;
+    }
+    .hero > *{position:relative}
+    .badge{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px;
+      background: rgba(124,92,255,.14);
+      border: 1px solid rgba(124,92,255,.35);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .dot{width:10px;height:10px;border-radius:50%; background: linear-gradient(135deg,var(--accent),#b18cff)}
+    .hero h1{margin:14px 0 8px; font-size:34px; letter-spacing:-.8px;}
+    .hero p{margin:0; color:var(--muted); line-height:1.55}
+    .bullets{
+      margin-top:18px;
+      display:grid; gap:10px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .bullets span{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 12px;
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:14px;
+    }
+    .check{
+      width:18px;height:18px;border-radius:6px;
+      background: linear-gradient(135deg, var(--accent2), #7cffd5);
+      box-shadow: 0 8px 20px rgba(46,229,157,.25);
+      flex:0 0 auto;
+      margin-top:2px;
+    }
+
+    .card{
+      padding:26px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.06));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card h2{margin:0 0 6px; font-size:20px}
+    .card .sub{margin:0 0 18px; color:var(--muted); font-size:14px}
+    .field{display:grid; gap:8px; margin-bottom:12px}
+    label{font-size:13px; color:var(--muted)}
+    input{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.20);
+      color: var(--text);
+      outline:none;
+      transition:.15s ease;
+    }
+    input:focus{
+      border-color: rgba(124,92,255,.55);
+      box-shadow: 0 0 0 4px rgba(124,92,255,.18);
+    }
+
+    .actions{
+      margin-top:10px;
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .btn{
+      cursor:pointer;
+      border:none;
+      color:#0b1020;
+      padding:12px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent2), #7cffd5);
+      box-shadow: 0 14px 35px rgba(46,229,157,.20);
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .btn:hover{transform: translateY(-1px); filter:brightness(1.03)}
+    .link{
+      color: rgba(255,255,255,.82);
+      font-size:14px;
+      text-decoration:none;
+      border-bottom:1px dashed rgba(255,255,255,.35);
+    }
+    .link:hover{color:#fff}
+
+    .flash{
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,92,122,.12);
+      border: 1px solid rgba(255,92,122,.35);
+      color: rgba(255,255,255,.90);
+      font-size: 14px;
+    }
+    .hint{
+      margin-top:14px;
+      font-size:12.5px;
+      color: var(--muted);
+      line-height:1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="badge"><span class="dot"></span> Painel de Estoque • Categorias & Produtos</div>
+      <h1>Bem-vindo de volta</h1>
+      <p>Faça login para gerenciar categorias e produtos, tudo em uma única página.</p>
+      <div class="bullets">
+        <span><i class="check"></i> CRUD completo de Categoria e Produto</span>
+        <span><i class="check"></i> Interface clara, responsiva e rápida</span>
+        <span><i class="check"></i> Pronto para integrar com rotas Flask</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Entrar</h2>
+      <p class="sub">Use seu nome e senha para acessar.</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="post" action="{{ url_for('auth.login') }}">
+        <div class="field">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" placeholder="Seu nome" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="senha">Senha</label>
+          <input id="senha" name="senha" type="password" placeholder="Sua senha" autocomplete="current-password" required />
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="submit">Entrar</button>
+          <a class="link" href="{{ url_for('auth.register') }}">Criar conta</a>
+        </div>
+
+        <div class="hint">
+          Dica: se você usa <code>flash()</code> no Flask, as mensagens aparecem acima automaticamente.
+        </div>
+      </form>
+    </section>
+  </div>
+</body>
+</html>

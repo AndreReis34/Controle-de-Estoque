@@ -24,7 +24,7 @@ class Usuario(Base):
     __tablename__ = 'usuario'
 
     id_user = Column(Integer, primary_key=True, autoincrement=True)
-    nome = Column(String, nullable=False)
+    nome = Column(String, nullable=False, unique=True)
     email = Column(String, nullable=False)
     senha = Column(String, nullable=False)
 
@@ -137,6 +137,10 @@ with Session() as sess:
     sess.add_all([produtos01, produtos02, produtos03, produtos04])
     sess.commit()
 
-
+with Session() as sess:
+    usuario = Usuario(nome="andre", email="andre@gmail.com")
+    usuario.set_password("123")
+    sess.add(usuario)
+    sess.commit()
 
 

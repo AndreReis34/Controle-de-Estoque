@@ -1,18 +1,21 @@
 from models import Categoria, Session
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, flash, url_for, redirect
 from sqlalchemy import text
 
 bp_categoria = Blueprint('categoria', __name__, url_prefix='/categoria')
 
 @bp_categoria.post('/')
 def criar_categoria():
-    nome = request.json['nome']
+    nome = request.form['nome']
     categoria = Categoria(nome=nome)
     with Session() as session:
         session.execute(text("SET LOCAL app.current_user_id = :user_id"), {"user_id": 1})
         session.add(categoria)
         session.commit()
-    return "Categoria criada com sucesso"
+    flash("categoria criada com sucesso")
+    print("Categoria criada com sucesso")
+
+    return redirect(url_for('inventory.dashboard'))
 
 @bp_categoria.get('/')
 def listar_categorias():
@@ -25,7 +28,7 @@ def listar_categorias():
     return jsonify(all_categorias)
 
 
-@bp_categoria.put('/update/<int:cat_id>')
+@bp_categoria.post('/update/<int:cat_id>')
 def atualizar_categoria(cat_id: int):
     nome = request.form['nome']
     with Session() as session:
@@ -39,9 +42,12 @@ def atualizar_categoria(cat_id: int):
         session.add(categoria)
         session.commit()
 
-    return jsonify({"msg": "categoria atualizada com sucesso"})
+    flash("categoria atualizada com sucesso")
+    print("categoria atualizada com sucesso")
 
-@bp_categoria.delete('/delete/<int:cat_id>')
+    return redirect(url_for('inventory.dashboard'))
+
+@bp_categoria.post('/delete/<int:cat_id>')
 def deletar_categoria(cat_id: int):
     with Session() as session:
         session.execute(text("SET LOCAL app.current_user_id = :user_id"), {"user_id": 1})
@@ -52,5 +58,7 @@ def deletar_categoria(cat_id: int):
         session.delete(categoria)
         session.commit()
 
-    return jsonify({"msg": "categoria deletada com sucesso"})
+    flash("categoria deletada com sucesso")
+    print("categoria deletada com sucesso")
+    return redirect(url_for('inventory.dashboard'))
 

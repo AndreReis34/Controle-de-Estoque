@@ -1,5 +1,5 @@
 from models import Produto, Session
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, redirect, url_for, flash
 from sqlalchemy import text
 
 bp_produto = Blueprint('produtos', __name__, url_prefix='/produtos')
@@ -18,7 +18,9 @@ def criar_produtos():
             session.add(produto_obj)
             session.commit()
 
-        return jsonify({"msg": "Produto criada com sucesso"}), 200
+        flash("Produto criado com sucesso")
+        print("Produto criada com sucesso")
+        return redirect(url_for('inventory.dashboard'))
 
     all_produtos = {}
     with Session() as session:
@@ -32,7 +34,7 @@ def criar_produtos():
             }
     return jsonify(all_produtos)
 
-@bp_produto.route('/update/<int:id_prod>', methods=['PUT'])
+@bp_produto.route('/update/<int:id_prod>', methods=['POST'])
 def atualizar_produto(id_prod: int):
     nome = request.form['nome']
     descricao = request.form['descricao']
@@ -54,9 +56,12 @@ def atualizar_produto(id_prod: int):
 
         session.commit()
 
-    return jsonify({"msg": "Produto atualizado com sucesso"}), 200
+    flash("Produto atualizado com sucesso")
+    print("Produto atualizado com sucesso")
+    return redirect(url_for('inventory.dashboard'))
 
-@bp_produto.route('/delete/<int:id_prod>', methods=['DELETE'])
+
+@bp_produto.route('/delete/<int:id_prod>', methods=['POST'])
 def deletar_produto(id_prod: int):
     with Session() as session:
         session.execute(text("SET LOCAL app.current_user_id = :user_id"), {"user_id": 1})
@@ -67,4 +72,6 @@ def deletar_produto(id_prod: int):
         session.delete(produto)
         session.commit()
 
-    return jsonify({"msg": "Produto deletado com sucesso"}), 200
+    flash("Produto deletado com sucesso")
+    print("Produto deletado com sucesso")
+    return redirect(url_for('inventory.dashboard'))
