@@ -115,32 +115,11 @@ event.listen(Categoria.__table__, "after_create", func_inserir_auditoria)
 event.listen(Produto.__table__, "after_create", trigger_produto)
 event.listen(Categoria.__table__, "after_create", trigger_categoria)
 
-Base.metadata.drop_all(engine)
+
 Base.metadata.create_all(engine)
 
 Session = sessionmaker(bind=engine)
 
-with Session() as sess:
-    sess.execute(text("SET LOCAL app.current_user_id = :user_id"), {"user_id": 1})
-    categorias01 = Categoria(nome="tecnologia")
-    categorias02 = Categoria(nome="cozinha")
-    categorias03 = Categoria(nome="cama e banho")
-    sess.add_all([categorias01, categorias02, categorias03])
-    sess.commit()
 
-with Session() as sess:
-    sess.execute(text("SET LOCAL app.current_user_id = :user_id"), {"user_id": 1})
-    produtos01 = Produto(nome="PC", descricao="PC Gamer", quantidade=2, id_categoria=1)
-    produtos02 = Produto(nome="Faca", descricao="Faca Afiada", quantidade=3, id_categoria=2)
-    produtos03 = Produto(nome="Copo", descricao="Copo de vidro", quantidade=5, id_categoria=2)
-    produtos04 = Produto(nome="Toalha", descricao="Toalha de algodão", quantidade=10, id_categoria=3)
-    sess.add_all([produtos01, produtos02, produtos03, produtos04])
-    sess.commit()
-
-with Session() as sess:
-    usuario = Usuario(nome="andre", email="andre@gmail.com")
-    usuario.set_password("123")
-    sess.add(usuario)
-    sess.commit()
 
 
