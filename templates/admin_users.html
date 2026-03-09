@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin • Usuários</title>
+  <style>
+    body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial;background:#0b1020;color:#fff;padding:18px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px;margin-top:14px}
+    input{padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:#fff;width:100%}
+    label{font-size:13px;color:rgba(255,255,255,.72)}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+    .field{display:grid;gap:6px;flex:1 1 220px}
+    .btn{cursor:pointer;border:0;border-radius:12px;padding:10px 12px;font-weight:800}
+    .ok{background:#2ee59d;color:#071018}
+    .bad{background:rgba(255,92,122,.18);border:1px solid rgba(255,92,122,.35);color:#fff}
+    a{color:#fff;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.35)}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,.10);text-align:left;font-size:14px}
+    .pill{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);font-size:12px;color:rgba(255,255,255,.75)}
+    .flash{padding:10px 12px;border-radius:12px;background:rgba(255,204,102,.12);border:1px solid rgba(255,204,102,.30);margin-top:14px}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h2 style="margin:0">Admin • Usuários</h2>
+      <div class="pill">Logado: {{ current_user.nome }} {% if current_user.is_admin %}(admin){% endif %}</div>
+    </div>
+    <div class="row" style="align-items:center">
+      <a href="{{ url_for('inventory.dashboard') }}">Ir para o painel</a>
+      <a href="{{ url_for('auth.logout') }}">Sair</a>
+    </div>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="card">
+    <h3 style="margin-top:0">Criar usuário</h3>
+    <form method="post" action="{{ url_for('admin.create_user') }}">
+      <div class="row">
+        <div class="field">
+          <label>Nome</label>
+          <input name="nome" required>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input name="email" type="email" required>
+        </div>
+        <div class="field">
+          <label>Senha</label>
+          <input name="senha" type="password" required>
+        </div>
+        <div class="field" style="flex:0 0 160px">
+          <label>&nbsp;</label>
+          <label class="pill" style="display:flex;gap:8px;align-items:center">
+            <input type="checkbox" name="is_admin" style="width:auto"> Admin
+          </label>
+        </div>
+        <button class="btn ok" type="submit">Criar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Usuários cadastrados</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Nome</th><th>Email</th><th>Tipo</th><th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+          <tr>
+            <td>{{ u.id_user }}</td>
+            <td>{{ u.nome }}</td>
+            <td>{{ u.email }}</td>
+            <td>
+              {% if u.is_admin %}<span class="pill">admin</span>{% else %}<span class="pill">user</span>{% endif %}
+            </td>
+            <td>
+              <form method="post" action="{{ url_for('admin.delete_users', user_id=u.id_user) }}"
+                    onsubmit="return confirm('Excluir este usuário?');" style="display:inline">
+                <button class="btn bad" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 import os
 from dotenv import load_dotenv
-from sqlalchemy import create_engine, Column, Integer, String, ForeignKey, Text, DateTime
+from sqlalchemy import create_engine, Column, Integer, String, ForeignKey, Text, DateTime, Boolean
 from sqlalchemy import DDL, event
 from sqlalchemy.orm import declarative_base, relationship
 from sqlalchemy.orm import sessionmaker
@@ -27,6 +27,8 @@ class Usuario(Base):
     nome = Column(String, nullable=False, unique=True)
     email = Column(String, nullable=False)
     senha = Column(String, nullable=False)
+
+    is_admin = Column(Boolean, nullable=False, default=False)
 
     def set_password(self, password: str):
         self.senha = generate_password_hash(password)

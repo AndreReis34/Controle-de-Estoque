@@ -208,10 +208,16 @@
           <p>Gerencie <b>Categorias</b> e <b>Produtos</b> em um só lugar</p>
         </div>
       </div>
+      {% if current_user.is_admin == True %}
+        <div class="row" style="align-items:center; justify-content:flex-end;">
+          <a class="btn2" href="{{ url_for('admin.users_page') }}">Admin</a>
+        </div>
+      {%  endif %}
+
 
       <div class="row" style="align-items:center; justify-content:flex-end;">
         <span class="pill">Usuário: {{ current_user.nome if current_user else "—" }}</span>
-        <a class="btn2" href="{{ url_for('auth.logout') }}">Sair</a>>
+        <a class="btn2" href="{{ url_for('auth.logout') }}">Sair</a>
       </div>
     </header>
 

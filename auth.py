@@ -22,24 +22,24 @@ def login():
 
     return render_template("login.html")
 
-
-@auth_bp.route("/register", methods=["GET", "POST"])
-def register():
-    if request.method == "POST":
-        nome = request.form["nome"]
-        email = request.form["email"]
-        senha = request.form["senha"]
-
-        user = Usuario(nome=nome, email=email)
-        user.set_password(senha)
-        with Session() as sess:
-            sess.add(user)
-            sess.commit()
-
-        flash("Cadastro realizado.")
-        return redirect(url_for("auth.login"))
-
-    return render_template("register.html")
+#
+# @auth_bp.route("/register", methods=["GET", "POST"])
+# def register():
+#     if request.method == "POST":
+#         nome = request.form["nome"]
+#         email = request.form["email"]
+#         senha = request.form["senha"]
+#
+#         user = Usuario(nome=nome, email=email)
+#         user.set_password(senha)
+#         with Session() as sess:
+#             sess.add(user)
+#             sess.commit()
+#
+#         flash("Cadastro realizado.")
+#         return redirect(url_for("auth.login"))
+#
+#     return render_template("register.html")
 
 
 @auth_bp.route("/logout")
